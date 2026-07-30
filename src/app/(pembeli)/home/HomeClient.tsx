@@ -11,6 +11,7 @@ import {
 } from 'lucide-react'
 import { createClient } from '@/lib/supabase/client'
 import ProductCard from '@/components/ui/ProductCard'
+import RecipeRecommendation from '@/components/ui/RecipeRecommendation'
 import type { Product, Category, Notification, Profile } from '@/types'
 
 interface Order {
@@ -485,6 +486,8 @@ export default function HomeClient({ profile, rekomendasi, terbaru, categories, 
           })}
         </div>
       </div>
+
+      <RecipeRecommendation />
 
       <div className="max-w-6xl mx-auto px-4 md:px-6 mb-6">
         <div className="rounded-2xl px-6 py-4 flex items-center justify-between" style={{ background: 'linear-gradient(90deg, #0A4C3E, #0d6b55)' }}>

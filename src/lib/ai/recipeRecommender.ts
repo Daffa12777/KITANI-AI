@@ -81,8 +81,17 @@ const RECIPE_SCHEMA = {
 // ————————————————————————————————————————————————————————————
 // Util
 // ————————————————————————————————————————————————————————————
-function normalize(s: string): string {
-  return s.toLowerCase().replace(/[^a-z0-9\s]/g, '').replace(/\s+/g, ' ').trim()
+function normalize(s?: string): string {
+  if (!s) {
+    console.error("normalize() menerima nilai:", s)
+    return ""
+  }
+
+  return s
+    .toLowerCase()
+    .replace(/[^a-z0-9\s]/g, "")
+    .replace(/\s+/g, " ")
+    .trim()
 }
 
 function slugify(s: string): string {
@@ -126,7 +135,22 @@ ATURAN WAJIB:
 3. Satu resep minimal memakai 2 bahan dari daftar.
 4. Tulis dalam bahasa Indonesia yang natural. Langkah 3-6 poin, ringkas dan jelas.
 5. "durationMin" perkiraan waktu masak dalam menit (angka).
+6. Field "name" WAJIB berisi nama masakan Indonesia yang nyata dan sesuai dengan bahan yang digunakan.
 
+Contoh nama yang benar:
+- Sop Ayam Sayur
+- Capcay Sayuran
+- Tumis Bayam Jagung
+- Tumis Daging Paprika
+- Oseng Jamur Buncis
+- Sayur Bening Bayam
+
+Jangan menggunakan nama seperti:
+- Resep
+- Resep 1
+- Resep 2
+- Menu
+- Menu Hari Ini
 DAFTAR STOK TERSEDIA:
 ${daftar}
 
@@ -197,7 +221,7 @@ export async function getRecipeRecommendations(
         if (m) productId = m.id
       }
       return {
-        name: ing.name,
+        name: ing.name ?? "Bahan",
         qty: ing.qty || 'secukupnya',
         productId,
         available: !!productId,
@@ -212,8 +236,8 @@ export async function getRecipeRecommendations(
       : 'Mudah'
 
     recipes.push({
-      id: slugify(r.name),
-      name: r.name,
+      id: slugify(r.name ?? `resep-${recipes.length + 1}`),
+      name: r.name ?? `Resep ${recipes.length + 1}`,
       desc: r.desc,
       difficulty: diff,
       durationMin: Number(r.durationMin) > 0 ? Number(r.durationMin) : 30,
